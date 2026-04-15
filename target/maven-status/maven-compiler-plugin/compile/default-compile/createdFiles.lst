@@ -1,0 +1,4 @@
+com\example\auction\model\Bid.class
+com\example\auction\AuctionApplication.class
+com\example\auction\controller\AuctionController.class
+com\example\auction\service\AuctionService.class

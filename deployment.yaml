@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auction-system-deployment
+  labels:
+    app: auction-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: auction-system
+  template:
+    metadata:
+      labels:
+        app: auction-system
+    spec:
+      containers:
+        - name: auction-system
+          image: auction-system:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
